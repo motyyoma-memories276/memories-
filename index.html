@@ -3,21 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Love of my life (motty) 💌</title>
+  <title>Love of my life (motty) 👩‍❤️‍💋‍👨</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-gradient-1: #fff5f6;
-      --bg-gradient-2: #ffeef0;
-      --card-bg: #ffffff;
-      --primary-red: #d31838;
-      --dark-red: #8b0e24;
-      --soft-red: #fff0f2;
-      --border-red: #f1a1ad;
-      --text-dark: #2a1115;
-      --text-muted: #6b4c52;
+      --burgundy-dark: #26070d;
+      --burgundy-mid: #4a0e19;
+      --burgundy-seal: #6e1524;
+      --cream: #f6eedf;
+      --cream-card: #fbf6ec;
+      --ink: #34161b;
+      --gold-soft: rgba(246, 238, 223, 0.32);
     }
 
     * { box-sizing: border-box; }
@@ -26,250 +24,570 @@
       margin: 0;
       min-height: 100vh;
       font-family: "Cairo", system-ui, -apple-system, sans-serif;
-      color: var(--text-dark);
+      color: var(--cream);
       background:
-        radial-gradient(circle at 10% 20%, rgba(211, 24, 56, 0.08), transparent 35%),
-        radial-gradient(circle at 90% 80%, rgba(211, 24, 56, 0.08), transparent 35%),
-        linear-gradient(145deg, var(--bg-gradient-1), var(--bg-gradient-2));
-      padding: 32px 16px 54px;
-      position: relative;
+        radial-gradient(circle at 20% 15%, rgba(160, 35, 58, 0.35), transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(110, 20, 36, 0.55), transparent 50%),
+        repeating-radial-gradient(circle at 12% 28%, rgba(255,255,255,0.08) 0 1.5px, transparent 2px 90px),
+        linear-gradient(165deg, var(--burgundy-mid), var(--burgundy-dark) 72%);
+      padding: 28px 14px 56px;
       overflow-x: hidden;
     }
 
-    body::before,
-    body::after {
-      content: "✿  ♥  ❀  ♥  ✿  ♥  ❀";
-      position: fixed;
-      left: 0;
-      right: 0;
-      text-align: center;
-      font-size: 16px;
-      letter-spacing: 14px;
-      color: rgba(211, 24, 56, 0.16);
-      pointer-events: none;
-      z-index: 0;
-    }
-    body::before { top: 12px; }
-    body::after { bottom: 12px; }
-
-    .envelope {
-      position: relative;
-      z-index: 1;
-      max-width: 540px;
+    .app {
+      max-width: 520px;
       margin: 0 auto;
-      background: var(--card-bg);
-      border-radius: 26px;
-      padding: 32px 22px 36px;
-      border: 3px solid var(--primary-red);
-      box-shadow:
-        0 16px 40px rgba(139, 14, 36, 0.12),
-        inset 0 0 0 5px #fff,
-        inset 0 0 0 8px rgba(211, 24, 56, 0.08);
     }
 
-    .seal {
-      width: 58px;
-      height: 58px;
-      margin: -60px auto 14px;
+    /* شاشة كلمة السر */
+    .lock-screen {
+      min-height: calc(100vh - 84px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .lock-screen.hidden {
+      display: none;
+    }
+
+    .secret-box {
+      width: 100%;
+      max-width: 390px;
+      text-align: center;
+    }
+
+    .secret-form {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1.5px solid rgba(246, 238, 223, 0.45);
+      padding: 8px 6px 10px;
+    }
+
+    .secret-input {
+      flex: 1;
+      background: transparent;
+      border: 0;
+      outline: none;
+      color: var(--cream);
+      font-family: "Great Vibes", "Cairo", sans-serif;
+      font-size: 30px;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    .secret-input::placeholder {
+      color: rgba(246, 238, 223, 0.45);
+      font-size: 26px;
+    }
+
+    .secret-btn {
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #e62344, #9a0c24);
-      color: #fff;
+      border: 1px solid rgba(246, 238, 223, 0.55);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--cream);
+      font-size: 20px;
+      cursor: pointer;
       display: grid;
       place-items: center;
-      font-size: 26px;
-      box-shadow: 0 8px 20px rgba(139, 14, 36, 0.35);
-      border: 3px solid #fff;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .secret-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: scale(1.05);
+    }
+
+    .secret-error {
+      min-height: 24px;
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: #ffd1d9;
+      font-weight: 600;
+    }
+
+    .shake {
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      75% { transform: translateX(7px); }
+    }
+
+    .content-screen.hidden {
+      display: none;
+    }
+
+    .content-screen {
+      animation: fadeIn 0.55s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* غلاف الظرف من بره */
+    .envelope-cover {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--gold-soft);
+      border-radius: 26px;
+      padding: 22px 16px 26px;
+      margin-bottom: 24px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .envelope-top-lace {
+      height: 14px;
+      background:
+        radial-gradient(circle at 10px 14px, var(--cream) 9px, transparent 9.5px) 0 0 / 20px 14px repeat-x;
+      margin-bottom: -2px;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .envelope-body {
+      background: linear-gradient(180deg, #f8f1e4, #eadcc6);
+      color: var(--burgundy-seal);
+      border-radius: 6px 6px 18px 18px;
+      padding: 26px 18px 34px;
+      text-align: center;
+      position: relative;
+      box-shadow: inset 0 -10px 24px rgba(74, 14, 25, 0.14);
+    }
+
+    .envelope-flap {
+      position: relative;
+      margin: -26px -18px 12px;
+      height: 92px;
+      background: linear-gradient(180deg, #efe3cf, #e3d1b7);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1px solid rgba(110, 21, 36, 0.14);
+    }
+
+    .wax-seal {
+      width: 64px;
+      height: 64px;
+      margin: -46px auto 10px;
+      position: relative;
+      z-index: 2;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #9b2337, #560d19 72%);
+      border: 2px solid rgba(255, 224, 228, 0.45);
+      box-shadow: 0 10px 22px rgba(25, 3, 7, 0.55), inset 0 2px 5px rgba(255,255,255,0.25);
+      display: grid;
+      place-items: center;
+      color: #f9d8de;
+      font-size: 25px;
+    }
+
+    .script-title {
+      font-family: "Great Vibes", "Aref Ruqaa", cursive;
+      font-size: 36px;
+      line-height: 1.2;
+      color: var(--burgundy-seal);
+      direction: ltr;
+      margin: 4px 0;
     }
 
     .kicker {
-      text-align: center;
-      font-size: 13px;
-      color: var(--primary-red);
-      letter-spacing: 1.5px;
-      margin-bottom: 8px;
+      font-size: 11px;
+      letter-spacing: 2.6px;
       font-weight: 700;
+      color: #7c3844;
+      margin-bottom: 6px;
     }
 
-    h1 {
-      margin: 0 0 10px;
-      text-align: center;
+    .main-heading {
+      margin: 0;
       font-family: "Aref Ruqaa", "Cairo", serif;
-      font-size: 34px;
-      color: var(--dark-red);
-      line-height: 1.3;
+      font-size: 27px;
+      color: var(--burgundy-dark);
+      direction: ltr;
     }
 
-    .intro {
+    /* كارت الرسالة بإطار الدانتيل */
+    .lace-letter {
+      margin: 22px 0;
+      padding: 18px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 0 0, transparent 10px, var(--cream-card) 10.5px) 0 0 / 22px 22px,
+        var(--cream-card);
+      border: 7px double rgba(110, 21, 36, 0.25);
+      outline: 3px dashed rgba(246, 238, 223, 0.9);
+      outline-offset: -10px;
+      color: var(--ink);
       text-align: center;
-      color: var(--text-muted);
-      font-size: 14.5px;
-      line-height: 1.8;
-      margin: 0 auto 24px;
-      max-width: 440px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
     }
 
-    .divider {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: var(--primary-red);
-      font-size: 16px;
-      margin: 20px 0 24px;
-    }
-    .divider::before,
-    .divider::after {
-      content: "";
-      flex: 1;
-      height: 1.5px;
-      background: linear-gradient(90deg, transparent, var(--primary-red), transparent);
+    .lace-title {
+      font-family: "Great Vibes", "Aref Ruqaa", cursive;
+      font-size: 34px;
+      color: var(--burgundy-seal);
+      margin: 0 0 10px;
+      direction: ltr;
     }
 
-    .card {
-      background: #fff;
-      border: 1.5px solid rgba(211, 24, 56, 0.25);
-      border-radius: 20px;
-      padding: 16px;
-      margin-bottom: 20px;
-      box-shadow:
-        0 6px 18px rgba(211, 24, 56, 0.04),
-        0 1px 3px rgba(0, 0, 0, 0.02);
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .date-badge {
-      background: var(--primary-red);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 13.5px;
-      padding: 5px 14px;
-      border-radius: 999px;
-      box-shadow: 0 4px 10px rgba(211, 24, 56, 0.15);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .card-title {
-      font-weight: 700;
-      font-size: 16px;
-      color: var(--dark-red);
-      margin: 0 0 6px;
-    }
-
-    .card-note {
+    .lace-letter p {
       margin: 0 0 12px;
-      font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.7;
+      font-size: 15.5px;
+      line-height: 1.95;
+      font-weight: 600;
+    }
+    .lace-letter p:last-child { margin-bottom: 0; }
+
+    /* مشغل الأغنية */
+    .music-box {
+      margin: 22px 0;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--gold-soft);
+      border-radius: 22px;
+      padding: 14px;
     }
 
-    .photo-frame {
+    .music-label {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 10px;
+    }
+
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
       border-radius: 14px;
       overflow: hidden;
-      border: 3px solid #fff;
-      box-shadow: 0 6px 16px rgba(139, 14, 36, 0.15);
-      background: #fff0f2;
+      background: #0d0305;
     }
 
-    .photo-frame img {
-      display: block;
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* عداد الوقت سوا */
+    .counter-section {
+      margin: 26px 0;
+      text-align: center;
+    }
+
+    .counter-heading {
+      font-family: "Aref Ruqaa", "Cairo", serif;
+      font-size: 28px;
+      margin: 0 0 14px;
+      color: var(--cream);
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .counter-cell {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--gold-soft);
+      border-radius: 14px;
+      padding: 12px 6px;
+    }
+
+    .counter-num {
+      font-family: "Great Vibes", "Cairo", sans-serif;
+      font-size: 30px;
+      line-height: 1.1;
+      color: #f6dfc7;
+    }
+
+    .counter-unit {
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      opacity: 0.85;
+      margin-top: 4px;
+    }
+
+    .since-line {
+      margin-top: 12px;
+      font-size: 14px;
+      color: #edd7c2;
+      direction: ltr;
+    }
+
+    /* المحطات بشكل كروت الظرف الصغيرة */
+    .section-heading {
+      text-align: center;
+      font-family: "Aref Ruqaa", "Cairo", serif;
+      font-size: 28px;
+      margin: 28px 0 16px;
+      color: var(--cream);
+    }
+
+    .milestone-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .mini-seal {
+      flex: 0 0 42px;
+      height: 42px;
+      margin-top: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #9b2337, #560d19 75%);
+      border: 1.5px solid rgba(246, 238, 223, 0.45);
+      display: grid;
+      place-items: center;
+      color: #f9d8de;
+      font-size: 16px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .milestone-card {
+      flex: 1;
+      background: var(--cream-card);
+      color: var(--ink);
+      border-radius: 8px 8px 18px 18px;
+      padding: 14px 16px 16px;
+      position: relative;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+    }
+
+    .milestone-card::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 0;
+      right: 0;
+      height: 11px;
+      background:
+        radial-gradient(circle at 9px 11px, var(--cream-card) 8px, transparent 8.5px) 0 0 / 18px 11px repeat-x;
+    }
+
+    .milestone-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .milestone-head h3 {
+      margin: 0;
+      font-size: 17px;
+      color: var(--burgundy-seal);
+      direction: ltr;
+    }
+
+    .milestone-date {
+      font-size: 12px;
+      font-weight: 700;
+      color: #7c3844;
+      direction: ltr;
+    }
+
+    .milestone-card p {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      line-height: 1.85;
+    }
+    .milestone-card p:last-child { margin-bottom: 0; }
+
+    .milestone-card img {
       width: 100%;
       height: auto;
-      object-fit: cover;
+      display: block;
+      border-radius: 12px;
+      margin-top: 8px;
+      box-shadow: 0 6px 16px rgba(38, 7, 13, 0.16);
     }
 
-    .closing {
-      margin-top: 26px;
-      padding: 20px;
-      border-radius: 18px;
-      background: var(--soft-red);
-      border: 1.5px dashed var(--primary-red);
+    .closing-card {
+      margin-top: 24px;
+      padding: 20px 16px;
       text-align: center;
-      font-size: 15px;
-      line-height: 1.9;
-      color: var(--dark-red);
-    }
-
-    .signature {
-      margin-top: 10px;
-      font-family: "Aref Ruqaa", "Cairo", serif;
-      font-size: 24px;
-      color: var(--primary-red);
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(246, 238, 223, 0.16), rgba(246, 238, 223, 0.06));
+      border: 1px solid var(--gold-soft);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.95;
+      color: var(--cream);
     }
   </style>
 </head>
 <body>
-  <main class="envelope">
-    <div class="seal">❤️</div>
-    <div class="kicker">✿ FOR MOTTY • 2026 ✿</div>
-    <h1>إلى موتي</h1>
-    <p class="intro">
-      جواب باللون الأحمر والأبيض، جمّعت فيه أكتر اللحظات والتواريخ اللي فضلت محفورة جوايا.
-    </p>
-
-    <div class="card">
-      <div class="card-top">
-        <span class="date-badge">🎵 وأنا معاك — عمرو دياب</span>
-        <span>❤️</span>
+  <main class="app">
+    <!-- شاشة القفل بكلمة السر -->
+    <section class="lock-screen" id="lockScreen">
+      <div class="envelope-cover">
+        <div class="envelope-top-lace"></div>
+        <div class="envelope-body">
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">❦</div>
+          <div class="kicker">FOR MY FAVORITE PERSON</div>
+          <div class="script-title">my fav person</div>
+          <h1 class="main-heading">Love of my life (motty) 👩‍❤️‍💋‍👨</h1>
+        </div>
       </div>
-      <div class="photo-frame" style="padding:0; background:#000;">
-        <iframe
-          width="100%"
-          height="200"
-          src="https://www.youtube.com/embed/Wj1yyGQmW2c"
-          title="Amr Diab - Wana Maak"
-          frameborder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen>
-        </iframe>
-      </div>
-    </div>
 
-    <div class="divider">✿ محطاتنا ✿</div>
-
-    <section class="card">
-      <div class="card-top">
-        <span class="date-badge">❤️ 2026 / 6 / 27</span>
-        <span>🌹</span>
-      </div>
-      <h2 class="card-title">البداية</h2>
-      <p class="card-note">اليوم اللي بدأ فيه كل شيء مختلف وله معنى.</p>
+      <form class="secret-box" id="secretForm">
+        <div class="secret-form" id="secretFieldWrap">
+          <input
+            type="text"
+            class="secret-input"
+            id="secretInput"
+            placeholder="secret word"
+            autocomplete="off"
+            aria-label="كلمة السر"
+          />
+          <button type="submit" class="secret-btn" aria-label="فتح الرسالة">→</button>
+        </div>
+        <div class="secret-error" id="secretError"></div>
+      </form>
     </section>
 
-    <section class="card">
-      <div class="card-top">
-        <span class="date-badge">❤️ 2026 / 10 / 31</span>
-        <span>🌹</span>
-      </div>
-      <h2 class="card-title">ذكرى أكتوبر</h2>
-      <p class="card-note">تفاصيل وضحكات لسه حاضرة في الصورة.</p>
-      <div class="photo-frame">
-        <img src="IMG_4562.jpeg" alt="ذكرى 2026/10/31" />
-      </div>
-    </section>
+    <!-- محتوى الرسالة بعد فك القفل -->
+    <div class="content-screen hidden" id="contentScreen">
+      <!-- الرسالة الرئيسية بإطار الدانتيل -->
+      <section class="lace-letter">
+        <div class="lace-title">my fav person</div>
+        <p>النونو بتاعي ونور عيني…</p>
+        <p>ان شاء الله يارب الدنيا تتحل وتجمعنا دايمًا على خير.</p>
+      </section>
 
-    <section class="card">
-      <div class="card-top">
-        <span class="date-badge">❤️ 2026 / 12 / 4</span>
-        <span>🌹</span>
-      </div>
-      <h2 class="card-title">ذكرى ديسمبر</h2>
-      <p class="card-note">لحظة دافية كملت الحكاية.</p>
-      <div class="photo-frame">
-        <img src="795FB549-52BF-4F2E-9D11-0F838BA6FF81.jpeg" alt="ذكرى 2026/12/4" />
-      </div>
-    </section>
+      <!-- الأغنية -->
+      <section class="music-box">
+        <div class="music-label">🎵 أغنيتنا — عمرو دياب (وأنا معاك)</div>
+        <div class="video-wrap">
+          <iframe
+            src="https://www.youtube.com/embed/Wj1yyGQmW2c"
+            title="عمرو دياب - وأنا معاك"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </section>
 
-    <div class="closing">
-      مهما عدّى الوقت، هتفضل التفاصيل دي أهدى وأجمل حاجة.
-      <div class="signature">من يوما ♡</div>
+      <!-- عداد الوقت سوا -->
+      <section class="counter-section">
+        <h2 class="counter-heading">بقالنا سوا</h2>
+        <div class="counter-grid" id="counter">
+          <div class="counter-cell"><div class="counter-num" id="days">0</div><div class="counter-unit">DAYS</div></div>
+          <div class="counter-cell"><div class="counter-num" id="hours">0</div><div class="counter-unit">HOURS</div></div>
+          <div class="counter-cell"><div class="counter-num" id="mins">0</div><div class="counter-unit">MINS</div></div>
+          <div class="counter-cell"><div class="counter-num" id="secs">0</div><div class="counter-unit">SECS</div></div>
+        </div>
+        <div class="since-line">since 27 June 2026</div>
+      </section>
+
+      <!-- المحطات -->
+      <h2 class="section-heading">تواريخ مش هننساها</h2>
+
+      <article class="milestone-row">
+        <div class="mini-seal">♥</div>
+        <div class="milestone-card">
+          <div class="milestone-head">
+            <h3>Where It All Began</h3>
+            <span class="milestone-date">2026 / 6 / 27</span>
+          </div>
+          <p>
+            أول يوم لبداية أحلى صدفة وأحلى حاجة حصلتلي في حياتي ❣️<br>
+            كاس العالم اللي جاي نبقي بنحتفل بيه واحنا سوا ومتجوزين ان شاء الله ينونتي ❣️
+          </p>
+        </div>
+      </article>
+
+      <article class="milestone-row">
+        <div class="mini-seal">♥</div>
+        <div class="milestone-card">
+          <div class="milestone-head">
+            <h3>First Date</h3>
+            <span class="milestone-date">2026 / 10 / 31</span>
+          </div>
+          <p>اول مره أشوف فيها نور عيني…</p>
+          <img src="IMG_4562.jpeg" alt="First Date - 2026/10/31">
+        </div>
+      </article>
+
+      <article class="milestone-row">
+        <div class="mini-seal">♥</div>
+        <div class="milestone-card">
+          <div class="milestone-head">
+            <h3>Second Date</h3>
+            <span class="milestone-date">2026 / 12 / 4</span>
+          </div>
+          <p>🥺❣️</p>
+          <img src="795FB549-52BF-4F2E-9D11-0F838BA6FF81.jpeg" alt="Second Date - 2026/12/4">
+        </div>
+      </article>
+
+      <!-- الختام -->
+      <footer class="closing-card">
+        ربنا يخليك ليا ويجمعنا ببعض علي الف خير ينور عين مراتك يومي💋❣️❣️❣️
+      </footer>
     </div>
   </main>
+
+  <script>
+    const SECRET_WORD = "yomoty";
+
+    const lockScreen = document.getElementById("lockScreen");
+    const contentScreen = document.getElementById("contentScreen");
+    const secretForm = document.getElementById("secretForm");
+    const secretInput = document.getElementById("secretInput");
+    const secretError = document.getElementById("secretError");
+    const secretFieldWrap = document.getElementById("secretFieldWrap");
+
+    function unlock() {
+      lockScreen.classList.add("hidden");
+      contentScreen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    secretForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entered = secretInput.value.trim().toLowerCase();
+      if (entered === SECRET_WORD.toLowerCase()) {
+        secretError.textContent = "";
+        unlock();
+      } else {
+        secretError.textContent = "مش هي كلمة السر يا نونو، جرّب تاني ❣️";
+        secretFieldWrap.classList.remove("shake");
+        void secretFieldWrap.offsetWidth;
+        secretFieldWrap.classList.add("shake");
+      }
+    });
+
+    const startDate = new Date("2026-06-27T00:00:00").getTime();
+    function updateCounter() {
+      const now = Date.now();
+      const diff = Math.max(0, now - startDate);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = hours;
+      document.getElementById("mins").textContent = mins;
+      document.getElementById("secs").textContent = secs;
+    }
+    updateCounter();
+    setInterval(updateCounter, 1000);
+  </script>
 </body>
 </html>
