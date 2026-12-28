@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Love of my life (motty) 👩‍❤️‍💋‍👨</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <title>Love of my life (motyy) 👩‍❤️‍💋‍👨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet" />
   <style>
     :root {
       --burgundy-dark: #26070d;
@@ -18,97 +18,170 @@
       --gold-soft: rgba(246, 238, 223, 0.32);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, var(--burgundy-mid) 0%, var(--burgundy-dark) 70%);
       color: var(--cream);
-      background:
-        radial-gradient(circle at 20% 15%, rgba(160, 35, 58, 0.35), transparent 45%),
-        radial-gradient(circle at 80% 85%, rgba(110, 20, 36, 0.55), transparent 50%),
-        repeating-radial-gradient(circle at 12% 28%, rgba(255,255,255,0.08) 0 1.5px, transparent 2px 90px),
-        linear-gradient(165deg, var(--burgundy-mid), var(--burgundy-dark) 72%);
-      padding: 28px 14px 56px;
+      min-height: 100vh;
       overflow-x: hidden;
+      position: relative;
     }
 
-    .app {
-      max-width: 520px;
+    /* خلفية الثلج واللمعة */
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .flake {
+      position: absolute;
+      top: -10px;
+      color: rgba(246, 238, 223, 0.65);
+      font-size: 14px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
       margin: 0 auto;
+      padding: 24px 16px 48px;
     }
 
-    /* شاشة كلمة السر */
-    .lock-screen {
-      min-height: calc(100vh - 84px);
+    /* شاشة القفل */
+    #lock-screen {
+      min-height: 92vh;
       display: flex;
       flex-direction: column;
-      justify-content: center;
       align-items: center;
-      gap: 22px;
-    }
-
-    .lock-screen.hidden {
-      display: none;
-    }
-
-    .secret-box {
-      width: 100%;
-      max-width: 390px;
+      justify-content: center;
       text-align: center;
+      gap: 18px;
     }
 
-    .secret-form {
+    .badge {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border: 1px solid var(--gold-soft);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--cream);
+    }
+
+    .envelope {
+      width: 100%;
+      max-width: 360px;
+      background: var(--cream);
+      color: var(--burgundy-seal);
+      border-radius: 14px;
+      padding: 46px 24px 38px;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      border-top: 10px solid #ffffff;
+    }
+
+    .envelope h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 44px;
+      font-weight: 400;
+      color: var(--burgundy-seal);
+      margin-bottom: 18px;
+    }
+
+    .wax-seal {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #9b2236, var(--burgundy-seal) 65%, #3d0912);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35), inset 0 2px 6px rgba(255, 255, 255, 0.2);
       display: flex;
       align-items: center;
-      gap: 10px;
-      border-bottom: 1.5px solid rgba(246, 238, 223, 0.45);
-      padding: 8px 6px 10px;
+      justify-content: center;
+      font-size: 26px;
+      color: var(--cream);
     }
 
-    .secret-input {
+    .sub-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 18px;
+      color: rgba(246, 238, 223, 0.85);
+      margin-top: 8px;
+    }
+
+    .main-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      color: var(--cream);
+    }
+
+    .pass-form {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      max-width: 300px;
+      border-bottom: 1.5px solid var(--gold-soft);
+      padding-bottom: 6px;
+      margin-top: 8px;
+      gap: 8px;
+    }
+
+    .pass-form input {
       flex: 1;
       background: transparent;
-      border: 0;
+      border: none;
       outline: none;
       color: var(--cream);
-      font-family: "Great Vibes", "Cairo", sans-serif;
-      font-size: 30px;
+      font-size: 18px;
       text-align: center;
+      font-family: 'Playfair Display', serif;
       letter-spacing: 1px;
     }
 
-    .secret-input::placeholder {
-      color: rgba(246, 238, 223, 0.45);
-      font-size: 26px;
+    .pass-form input::placeholder {
+      color: rgba(246, 238, 223, 0.5);
     }
 
-    .secret-btn {
-      width: 42px;
-      height: 42px;
+    .pass-form button {
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      border: 1px solid rgba(246, 238, 223, 0.55);
+      border: 1px solid var(--gold-soft);
       background: rgba(255, 255, 255, 0.08);
       color: var(--cream);
-      font-size: 20px;
+      font-size: 18px;
       cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: transform 0.2s ease, background 0.2s ease;
+      transition: 0.2s;
     }
 
-    .secret-btn:hover {
-      background: rgba(255, 255, 255, 0.18);
-      transform: scale(1.05);
+    .pass-form button:hover {
+      background: var(--burgundy-seal);
     }
 
-    .secret-error {
-      min-height: 24px;
-      margin-top: 10px;
-      font-size: 13.5px;
-      color: #ffd1d9;
-      font-weight: 600;
+    .error-msg {
+      color: #ffb3c1;
+      font-size: 13px;
+      min-height: 20px;
     }
 
     .shake {
@@ -117,161 +190,71 @@
 
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-7px); }
-      75% { transform: translateX(7px); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
     }
 
-    .content-screen.hidden {
+    /* المحتوى الرئيسي */
+    #main-content {
       display: none;
+      flex-direction: column;
+      gap: 28px;
     }
 
-    .content-screen {
-      animation: fadeIn 0.55s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* غلاف الظرف من بره */
-    .envelope-cover {
-      width: 100%;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--gold-soft);
-      border-radius: 26px;
-      padding: 22px 16px 26px;
-      margin-bottom: 24px;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
-    }
-
-    .envelope-top-lace {
-      height: 14px;
-      background:
-        radial-gradient(circle at 10px 14px, var(--cream) 9px, transparent 9.5px) 0 0 / 20px 14px repeat-x;
-      margin-bottom: -2px;
-      border-radius: 10px 10px 0 0;
-    }
-
-    .envelope-body {
-      background: linear-gradient(180deg, #f8f1e4, #eadcc6);
-      color: var(--burgundy-seal);
-      border-radius: 6px 6px 18px 18px;
-      padding: 26px 18px 34px;
-      text-align: center;
-      position: relative;
-      box-shadow: inset 0 -10px 24px rgba(74, 14, 25, 0.14);
-    }
-
-    .envelope-flap {
-      position: relative;
-      margin: -26px -18px 12px;
-      height: 92px;
-      background: linear-gradient(180deg, #efe3cf, #e3d1b7);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      border-bottom: 1px solid rgba(110, 21, 36, 0.14);
-    }
-
-    .wax-seal {
-      width: 64px;
-      height: 64px;
-      margin: -46px auto 10px;
-      position: relative;
-      z-index: 2;
-      border-radius: 50%;
-      background: radial-gradient(circle at 32% 30%, #9b2337, #560d19 72%);
-      border: 2px solid rgba(255, 224, 228, 0.45);
-      box-shadow: 0 10px 22px rgba(25, 3, 7, 0.55), inset 0 2px 5px rgba(255,255,255,0.25);
-      display: grid;
-      place-items: center;
-      color: #f9d8de;
-      font-size: 25px;
-    }
-
-    .script-title {
-      font-family: "Great Vibes", "Aref Ruqaa", cursive;
-      font-size: 36px;
-      line-height: 1.2;
-      color: var(--burgundy-seal);
-      direction: ltr;
-      margin: 4px 0;
-    }
-
-    .kicker {
-      font-size: 11px;
-      letter-spacing: 2.6px;
-      font-weight: 700;
-      color: #7c3844;
-      margin-bottom: 6px;
-    }
-
-    .main-heading {
-      margin: 0;
-      font-family: "Aref Ruqaa", "Cairo", serif;
-      font-size: 27px;
-      color: var(--burgundy-dark);
-      direction: ltr;
-    }
-
-    /* كارت الرسالة بإطار الدانتيل */
-    .lace-letter {
-      margin: 22px 0;
-      padding: 18px;
-      border-radius: 22px;
-      background:
-        radial-gradient(circle at 0 0, transparent 10px, var(--cream-card) 10.5px) 0 0 / 22px 22px,
-        var(--cream-card);
-      border: 7px double rgba(110, 21, 36, 0.25);
-      outline: 3px dashed rgba(246, 238, 223, 0.9);
-      outline-offset: -10px;
+    /* إطار الدانتيل للرسالة */
+    .lace-card {
+      background: var(--cream-card);
       color: var(--ink);
+      border-radius: 18px;
+      padding: 34px 24px;
+      position: relative;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      border: 6px double var(--burgundy-seal);
+      outline: 3px dashed rgba(246, 238, 223, 0.65);
+      outline-offset: -12px;
       text-align: center;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-    }
-
-    .lace-title {
-      font-family: "Great Vibes", "Aref Ruqaa", cursive;
-      font-size: 34px;
-      color: var(--burgundy-seal);
-      margin: 0 0 10px;
-      direction: ltr;
-    }
-
-    .lace-letter p {
-      margin: 0 0 12px;
-      font-size: 15.5px;
       line-height: 1.95;
+    }
+
+    .lace-card h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: var(--burgundy-seal);
+      margin-bottom: 18px;
+    }
+
+    .lace-card p {
+      font-size: 16px;
+      margin-bottom: 16px;
       font-weight: 600;
     }
-    .lace-letter p:last-child { margin-bottom: 0; }
 
-    /* مشغل الأغنية */
-    .music-box {
-      margin: 22px 0;
-      background: rgba(255, 255, 255, 0.06);
+    /* الأغنية */
+    .section-box {
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--gold-soft);
-      border-radius: 22px;
-      padding: 14px;
-    }
-
-    .music-label {
+      border-radius: 18px;
+      padding: 22px 16px;
       text-align: center;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--cream);
-      margin-bottom: 10px;
+      backdrop-filter: blur(6px);
     }
 
-    .video-wrap {
+    .song-note {
+      font-size: 16px;
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+
+    .video-frame {
       position: relative;
       width: 100%;
       padding-bottom: 56.25%;
-      border-radius: 14px;
+      border-radius: 12px;
       overflow: hidden;
-      background: #0d0305;
+      border: 1px solid var(--gold-soft);
     }
 
-    .video-wrap iframe {
+    .video-frame iframe {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -279,201 +262,142 @@
       border: 0;
     }
 
-    /* عداد الوقت سوا */
-    .counter-section {
-      margin: 26px 0;
-      text-align: center;
-    }
-
-    .counter-heading {
-      font-family: "Aref Ruqaa", "Cairo", serif;
-      font-size: 28px;
-      margin: 0 0 14px;
+    /* العداد */
+    .counter-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      margin-bottom: 16px;
       color: var(--cream);
     }
 
     .counter-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      gap: 10px;
+      direction: ltr;
     }
 
-    .counter-cell {
-      background: rgba(255, 255, 255, 0.05);
+    .time-box {
       border: 1px solid var(--gold-soft);
-      border-radius: 14px;
-      padding: 12px 6px;
+      border-radius: 12px;
+      padding: 14px 6px;
+      background: rgba(38, 7, 13, 0.45);
     }
 
-    .counter-num {
-      font-family: "Great Vibes", "Cairo", sans-serif;
-      font-size: 30px;
-      line-height: 1.1;
-      color: #f6dfc7;
+    .time-val {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--cream);
+      display: block;
     }
 
-    .counter-unit {
-      font-size: 10px;
-      letter-spacing: 1.2px;
-      opacity: 0.85;
+    .time-label {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      color: rgba(246, 238, 223, 0.75);
       margin-top: 4px;
+      display: block;
     }
 
     .since-line {
-      margin-top: 12px;
-      font-size: 14px;
-      color: #edd7c2;
-      direction: ltr;
-    }
-
-    /* المحطات بشكل كروت الظرف الصغيرة */
-    .section-heading {
-      text-align: center;
-      font-family: "Aref Ruqaa", "Cairo", serif;
-      font-size: 28px;
-      margin: 28px 0 16px;
-      color: var(--cream);
-    }
-
-    .milestone-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .mini-seal {
-      flex: 0 0 42px;
-      height: 42px;
       margin-top: 14px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #9b2337, #560d19 75%);
-      border: 1.5px solid rgba(246, 238, 223, 0.45);
-      display: grid;
-      place-items: center;
-      color: #f9d8de;
-      font-size: 16px;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: rgba(246, 238, 223, 0.85);
     }
 
-    .milestone-card {
-      flex: 1;
-      background: var(--cream-card);
-      color: var(--ink);
-      border-radius: 8px 8px 18px 18px;
-      padding: 14px 16px 16px;
-      position: relative;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
-    }
-
-    .milestone-card::before {
-      content: "";
-      position: absolute;
-      top: -10px;
-      left: 0;
-      right: 0;
-      height: 11px;
-      background:
-        radial-gradient(circle at 9px 11px, var(--cream-card) 8px, transparent 8.5px) 0 0 / 18px 11px repeat-x;
-    }
-
-    .milestone-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-
-    .milestone-head h3 {
-      margin: 0;
-      font-size: 17px;
-      color: var(--burgundy-seal);
-      direction: ltr;
-    }
-
-    .milestone-date {
-      font-size: 12px;
-      font-weight: 700;
-      color: #7c3844;
-      direction: ltr;
-    }
-
-    .milestone-card p {
-      margin: 0 0 10px;
-      font-size: 14.5px;
-      line-height: 1.85;
-    }
-    .milestone-card p:last-child { margin-bottom: 0; }
-
-    .milestone-card img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 12px;
-      margin-top: 8px;
-      box-shadow: 0 6px 16px rgba(38, 7, 13, 0.16);
-    }
-
-    .closing-card {
-      margin-top: 24px;
-      padding: 20px 16px;
+    /* المحطات */
+    .dates-heading {
       text-align: center;
-      border-radius: 20px;
-      background: linear-gradient(155deg, rgba(246, 238, 223, 0.16), rgba(246, 238, 223, 0.06));
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      color: var(--cream);
+      margin: 6px 0;
+    }
+
+    .milestone {
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--gold-soft);
-      font-size: 16px;
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .milestone h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--cream);
+      margin-bottom: 10px;
+      direction: ltr;
+    }
+
+    .milestone p {
+      font-size: 15.5px;
+      line-height: 1.9;
+      color: rgba(246, 238, 223, 0.94);
+    }
+
+    .milestone img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-top: 14px;
+      border: 2px solid var(--gold-soft);
+    }
+
+    /* الختام */
+    .footer {
+      text-align: center;
+      font-size: 18px;
       font-weight: 700;
-      line-height: 1.95;
+      padding: 18px 10px 8px;
+      line-height: 1.8;
       color: var(--cream);
     }
   </style>
 </head>
 <body>
-  <main class="app">
-    <!-- شاشة القفل بكلمة السر -->
-    <section class="lock-screen" id="lockScreen">
-      <div class="envelope-cover">
-        <div class="envelope-top-lace"></div>
-        <div class="envelope-body">
-          <div class="envelope-flap"></div>
-          <div class="wax-seal">❦</div>
-          <div class="kicker">FOR MY FAVORITE PERSON</div>
-          <div class="script-title">my fav person</div>
-          <h1 class="main-heading">Love of my life (motty) 👩‍❤️‍💋‍👨</h1>
-        </div>
+  <div class="snow-layer" id="snow"></div>
+
+  <div class="wrapper">
+    <!-- شاشة القفل -->
+    <section id="lock-screen">
+      <div class="badge">FOR MY FAVORITE PERSON</div>
+
+      <div class="envelope">
+        <h2>happy new year</h2>
+        <div class="wax-seal">❤</div>
       </div>
 
-      <form class="secret-box" id="secretForm">
-        <div class="secret-form" id="secretFieldWrap">
-          <input
-            type="text"
-            class="secret-input"
-            id="secretInput"
-            placeholder="secret word"
-            autocomplete="off"
-            aria-label="كلمة السر"
-          />
-          <button type="submit" class="secret-btn" aria-label="فتح الرسالة">→</button>
-        </div>
-        <div class="secret-error" id="secretError"></div>
+      <div class="sub-title">my fav person</div>
+      <div class="main-title">Love of my life (motyy) 👩‍❤️‍💋‍👨</div>
+
+      <form class="pass-form" id="pass-form">
+        <input type="password" id="pass-input" placeholder="secret word" autocomplete="off" />
+        <button type="submit" aria-label="دخول">←</button>
       </form>
+      <div class="error-msg" id="error-msg"></div>
     </section>
 
-    <!-- محتوى الرسالة بعد فك القفل -->
-    <div class="content-screen hidden" id="contentScreen">
+    <!-- المحتوى الرئيسي -->
+    <main id="main-content">
       <!-- الرسالة الرئيسية بإطار الدانتيل -->
-      <section class="lace-letter">
-        <div class="lace-title">my fav person</div>
-        <p>النونو بتاعي ونور عيني…</p>
-        <p>ان شاء الله يارب الدنيا تتحل وتجمعنا دايمًا على خير.</p>
-      </section>
+      <article class="lace-card">
+        <h1>Love of my life (motyy) 👩‍❤️‍💋‍👨</h1>
+        <p>
+          النونو بتاعي ونور عيني احلي حاجه حصلتلي في السنه دي وجودك فيها ينن عيوني وسنه جديده بتبدأ واحنا سوا ويارب العمر كله وسنين العمر كلها واحنا سوا وفي حضن بعض يروح قلبي يارب تبقي سنه سعيده علينا واحنا سوا وبنجهز لحياتنا اللي جايه ان شاء الله والدنيا كلها تتحل في اقرب وقت ان شاء الله علشان عاوزه اتخطب واتجوز الواد موتي حبيب قلبي وحياتي وعمري كله بقي علشان اتدلع وأدلعه كده براحتي ويارب تبقي سنه سعيده عليك يحبيبي واشوفك في احسن حال يارب ومرتاح البال علي طول يحبيبي وكل اللي بتتمناه يتحقق ان شاء الله اولهم أنا طبعا أنا عارفه 🙈
+        </p>
+        <p>
+          ان شاء الله يارب الدنيا تتحل في اقرب وقت ونبقي سوا والسنه الجايه زي دلوقت نبقي بنحتفل واحنا قاعدين مع بعض واحنا لابسين الدبل اللي عليها أسامينا أنا متفائله بكل اللي جي ان شاء الله والله واهم حاجه طبعا ان انت معايا وانا بحبك وبموت فيك وبعشقك ينور عين مها علشان انت نور عيني فعلا يمحمد ربنا يخليك ليا ويباركلي فيك العمر كله يحبيبي ويهدينا لبعض يارب يجوزي يابو عز وعليا ياغلي ماليا في الدنيا 🥺 ❤️❤️❤️❤️❤️❤️❤️❤️ 💋
+        </p>
+      </article>
 
       <!-- الأغنية -->
-      <section class="music-box">
-        <div class="music-label">🎵 أغنيتنا — عمرو دياب (وأنا معاك)</div>
-        <div class="video-wrap">
+      <section class="section-box">
+        <div class="song-note">اول اغنيه سمعتها وفكرتني بيك اول ماحبيتك يواد ينونتي 🥺 ❣️</div>
+        <div class="video-frame">
           <iframe
             src="https://www.youtube.com/embed/Wj1yyGQmW2c"
             title="عمرو دياب - وأنا معاك"
@@ -483,109 +407,123 @@
         </div>
       </section>
 
-      <!-- عداد الوقت سوا -->
-      <section class="counter-section">
-        <h2 class="counter-heading">بقالنا سوا</h2>
-        <div class="counter-grid" id="counter">
-          <div class="counter-cell"><div class="counter-num" id="days">0</div><div class="counter-unit">DAYS</div></div>
-          <div class="counter-cell"><div class="counter-num" id="hours">0</div><div class="counter-unit">HOURS</div></div>
-          <div class="counter-cell"><div class="counter-num" id="mins">0</div><div class="counter-unit">MINS</div></div>
-          <div class="counter-cell"><div class="counter-num" id="secs">0</div><div class="counter-unit">SECS</div></div>
+      <!-- العداد الحي -->
+      <section class="section-box">
+        <div class="counter-title">Forever Counting With You 👩‍❤️‍💋‍👨</div>
+        <div class="counter-grid">
+          <div class="time-box">
+            <span class="time-val" id="days">0</span>
+            <span class="time-label">DAYS</span>
+          </div>
+          <div class="time-box">
+            <span class="time-val" id="hours">0</span>
+            <span class="time-label">HOURS</span>
+          </div>
+          <div class="time-box">
+            <span class="time-val" id="mins">0</span>
+            <span class="time-label">MINS</span>
+          </div>
+          <div class="time-box">
+            <span class="time-val" id="secs">0</span>
+            <span class="time-label">SECS</span>
+          </div>
         </div>
         <div class="since-line">since 27 June 2026</div>
       </section>
 
-      <!-- المحطات -->
-      <h2 class="section-heading">تواريخ مش هننساها</h2>
+      <!-- عنوان المحطات -->
+      <h2 class="dates-heading">Where Our Best Dates Began</h2>
 
-      <article class="milestone-row">
-        <div class="mini-seal">♥</div>
-        <div class="milestone-card">
-          <div class="milestone-head">
-            <h3>Where It All Began</h3>
-            <span class="milestone-date">2026 / 6 / 27</span>
-          </div>
-          <p>
-            أول يوم لبداية أحلى صدفة وأحلى حاجة حصلتلي في حياتي ❣️<br>
-            كاس العالم اللي جاي نبقي بنحتفل بيه واحنا سوا ومتجوزين ان شاء الله ينونتي ❣️
-          </p>
-        </div>
-      </article>
+      <!-- المحطة الأولى -->
+      <section class="milestone">
+        <h3>Where It All Began — 27 / 6 / 2026</h3>
+        <p>
+          أول يوم لبداية أحلى صدفة وأحلى حاجة حصلتلي في حياتي ❣️<br />
+          كاس العالم اللي جاي نبقي بنحتفل بيه واحنا سوا ومتجوزين ان شاء الله ينونتي ❣️
+        </p>
+      </section>
 
-      <article class="milestone-row">
-        <div class="mini-seal">♥</div>
-        <div class="milestone-card">
-          <div class="milestone-head">
-            <h3>First Date</h3>
-            <span class="milestone-date">2026 / 10 / 31</span>
-          </div>
-          <p>اول مره أشوف فيها نور عيني…</p>
-          <img src="IMG_4562.jpeg" alt="First Date - 2026/10/31">
-        </div>
-      </article>
+      <!-- المحطة الثانية -->
+      <section class="milestone">
+        <h3>First Date — 31 / 10 / 2026</h3>
+        <p>
+          اول مره أشوف فيها نور عيني واحلي واحد في الدنيا وكان يوم تحفه بكل حاجه فيه واي وقت معاك بيبقي احلي وقت في حياتي كفايه ان عيني شايفه نورها ويارب العمر كله قدام عيني وفي حضني وفي قلبي بحبك ينونتي ❣️💋
+        </p>
+        <img src="IMG_4562.jpeg" alt="First Date" />
+      </section>
 
-      <article class="milestone-row">
-        <div class="mini-seal">♥</div>
-        <div class="milestone-card">
-          <div class="milestone-head">
-            <h3>Second Date</h3>
-            <span class="milestone-date">2026 / 12 / 4</span>
-          </div>
-          <p>🥺❣️</p>
-          <img src="795FB549-52BF-4F2E-9D11-0F838BA6FF81.jpeg" alt="Second Date - 2026/12/4">
-        </div>
-      </article>
+      <!-- المحطة الثالثة -->
+      <section class="milestone">
+        <h3>Second Date — 4 / 12 / 2026</h3>
+        <p>
+          تاني احلي مره انزل فيها مع الواد موتي وروح قلبي وكنت مبسوطه اوي اليوم ده ويارب علي طول ابقي في حضنك وانا بعشقك ينونو يحبيب مامي 🥺 ❣️
+        </p>
+        <img src="795FB549-52BF-4F2E-9D11-0F838BA6FF81.jpeg" alt="Second Date" />
+      </section>
 
       <!-- الختام -->
-      <footer class="closing-card">
-        ربنا يخليك ليا ويجمعنا ببعض علي الف خير ينور عين مراتك يومي💋❣️❣️❣️
+      <footer class="footer">
+        ربنا يخليك ليا ويجمعنا ببعض علي الف خير ينور عين مراتك يومي 💋 ❣️❣️❣️
       </footer>
-    </div>
-  </main>
+    </main>
+  </div>
 
   <script>
-    const SECRET_WORD = "yomoty";
-
-    const lockScreen = document.getElementById("lockScreen");
-    const contentScreen = document.getElementById("contentScreen");
-    const secretForm = document.getElementById("secretForm");
-    const secretInput = document.getElementById("secretInput");
-    const secretError = document.getElementById("secretError");
-    const secretFieldWrap = document.getElementById("secretFieldWrap");
-
-    function unlock() {
-      lockScreen.classList.add("hidden");
-      contentScreen.classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    // ثلج خفيف في الخلفية
+    const snow = document.getElementById('snow');
+    for (let i = 0; i < 28; i++) {
+      const f = document.createElement('span');
+      f.className = 'flake';
+      f.textContent = i % 2 === 0 ? '❄' : '•';
+      f.style.left = Math.random() * 100 + 'vw';
+      f.style.fontSize = (8 + Math.random() * 10) + 'px';
+      f.style.animationDuration = (6 + Math.random() * 8) + 's';
+      f.style.animationDelay = (Math.random() * 6) + 's';
+      snow.appendChild(f);
     }
 
-    secretForm.addEventListener("submit", (e) => {
+    // شاشة القفل
+    const form = document.getElementById('pass-form');
+    const input = document.getElementById('pass-input');
+    const errorMsg = document.getElementById('error-msg');
+    const lockScreen = document.getElementById('lock-screen');
+    const mainContent = document.getElementById('main-content');
+
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const entered = secretInput.value.trim().toLowerCase();
-      if (entered === SECRET_WORD.toLowerCase()) {
-        secretError.textContent = "";
-        unlock();
+      if (input.value.trim().toLowerCase() === 'yomoty') {
+        lockScreen.style.display = 'none';
+        mainContent.style.display = 'flex';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
-        secretError.textContent = "مش هي كلمة السر يا نونو، جرّب تاني ❣️";
-        secretFieldWrap.classList.remove("shake");
-        void secretFieldWrap.offsetWidth;
-        secretFieldWrap.classList.add("shake");
+        errorMsg.textContent = 'جرب تاني يا نونو، كلمة السر مش دي 🥺';
+        form.classList.remove('shake');
+        void form.offsetWidth;
+        form.classList.add('shake');
       }
     });
 
-    const startDate = new Date("2026-06-27T00:00:00").getTime();
+    // العداد الحي من 27 يونيو 2026
+    const startDate = new Date('2026-06-27T00:00:00-06:00').getTime();
+
     function updateCounter() {
       const now = Date.now();
-      const diff = Math.max(0, now - startDate);
+      let diff = Math.max(0, now - startDate);
+
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const mins = Math.floor((diff / (1000 * 60)) % 60);
-      const secs = Math.floor((diff / 1000) % 60);
-      document.getElementById("days").textContent = days;
-      document.getElementById("hours").textContent = hours;
-      document.getElementById("mins").textContent = mins;
-      document.getElementById("secs").textContent = secs;
+      diff -= days * 1000 * 60 * 60 * 24;
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      diff -= hours * 1000 * 60 * 60;
+      const mins = Math.floor(diff / (1000 * 60));
+      diff -= mins * 1000 * 60;
+      const secs = Math.floor(diff / 1000);
+
+      document.getElementById('days').textContent = days;
+      document.getElementById('hours').textContent = hours;
+      document.getElementById('mins').textContent = mins;
+      document.getElementById('secs').textContent = secs;
     }
+
     updateCounter();
     setInterval(updateCounter, 1000);
   </script>
